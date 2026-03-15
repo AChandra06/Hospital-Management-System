@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Confirm Delete</h2>
+
+<div class="card">
+Are you sure you want to delete <b>{{ patient.name }}</b>?
+
+<form method="post">
+    {% csrf_token %}
+    <br>
+    <button class="btn" style="background:red">Yes Delete</button>
+    <a class="btn" href="/patients/">Cancel</a>
+</form>
+</div>
+
+{% endblock %}

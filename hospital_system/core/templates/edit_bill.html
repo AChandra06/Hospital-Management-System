@@ -1,0 +1,19 @@
+<h2>Edit Billing</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="pending" {% if bill.status == "pending" %}selected{% endif %}>Pending</option>
+        <option value="paid" {% if bill.status == "paid" %}selected{% endif %}>Paid</option>
+    </select>
+
+    <br><br>
+
+    <label>Total Fee:</label>
+    <input type="number" name="total_fee" value="{{ bill.total_fee }}">
+
+    <br><br>
+    <button type="submit">Update Bill</button>
+</form>

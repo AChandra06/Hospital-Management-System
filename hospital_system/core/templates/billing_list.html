@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="title">Billing</h2>
+
+<a class="btn" href="/billing/add/">Create Bill</a>
+
+<br><br>
+
+{% for b in bills %}
+
+<div class="card" style="padding:15px;margin-bottom:15px;border:1px solid #ddd;border-radius:10px;">
+
+<h3>{{ b.appointment.patient.name }}</h3>
+
+<p>
+<b>Doctor:</b> {{ b.appointment.doctor.name }}
+</p>
+
+<p>
+<b>Amount:</b> ₹{{ b.total_fee }}
+</p>
+
+<p>
+<b>Status:</b>
+{% if b.status == "paid" %}
+<span style="color:green;font-weight:bold;">Paid</span>
+{% else %}
+<span style="color:orange;font-weight:bold;">Pending</span>
+{% endif %}
+</p>
+
+<a href="{% url 'edit_bill' b.id %}">
+<button style="padding:6px 12px;">Edit</button>
+</a>
+
+</div>
+
+{% empty %}
+<div class="card">No bills yet</div>
+{% endfor %}
+
+{% endblock %}

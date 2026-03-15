@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="title">Appointments</h2>
+
+<a class="btn" href="/appointments/add/">Add Appointment</a>
+
+{% for appointment in appointments %}
+<div style="
+font-family: Arial, sans-serif;
+border:1px solid #ddd;
+border-radius:8px;
+padding:15px;
+margin:15px 0;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+">
+
+<h3 style="margin-top:0;color:#2c3e50;">
+Patient: {{ appointment.patient.name }}
+</h3>
+
+<p><b>Doctor:</b> {{ appointment.doctor.name }}</p>
+
+<p><b>Specialization:</b> {{ appointment.doctor.specialization }}</p>
+
+<p><b>Date:</b>
+{{ appointment.appointment_datetime|date:"M d, Y" }}
+</p>
+
+<p><b>Time:</b>
+{{ appointment.appointment_datetime|time:"H:i" }}
+</p>
+
+<p><b>Problem:</b> {{ appointment.patient.problem }}</p>
+
+<p><b>Type:</b> {{ appointment.patient.patient_type }}</p>
+
+<p style="color:green;font-size:18px;">
+<b>Fee:</b>
+₹{{ appointment.bill.total_fee }}
+</p>
+
+</div>
+
+{% empty %}
+<p>No appointments found.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Appointment Confirmed</h2>
+
+<div class="card">
+
+Patient: {{ appointment.patient.name }} <br>
+Doctor: {{ appointment.doctor.name }} <br>
+Cabin: {{ appointment.doctor.cabin }} <br>
+Slot: {{ appointment.appointment_datetime }} <br>
+Type: {{ appointment.patient.patient_type }}
+
+<hr>
+
+<h3>Total Fee: ₹{{ bill.amount }}</h3>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<div class="container">
+
+
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+
+        <div class="hero-left">
+            <h1>🏥 Hospital Management System</h1>
+
+            <p class="subtitle">
+                Receptionist dashboard to manage doctors, patients,
+                appointments and billing efficiently.
+            </p>
+    <!-- WELCOME CARD -->
+    <div class="welcome-card">
+        <h2>Welcome Receptionist!</h2>
+        <p>
+            This system helps you manage hospital front desk operations quickly,
+            accurately, and without manual errors.
+        </p>
+    </div>
+
+</div>
+{% endblock %}

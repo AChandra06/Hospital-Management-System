@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title">Dashboard</h1>
+
+<div class="card">Doctors: {{ doctor_count }}</div>
+<div class="card">Patients: {{ patient_count }}</div>
+<div class="card">Appointments: {{ appointment_count }}</div>
+<div class="card">Revenue: ₹{{ total_revenue }}</div>
+
+{% endblock %}

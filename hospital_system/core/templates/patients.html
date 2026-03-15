@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="title">Patients</h2>
+
+<a class="btn" href="/patients/add/">Add Patient</a>
+
+{% for p in patients %}
+<div class="card">
+
+<b>{{ p.name }}</b><br>
+Age: {{ p.age }}<br>
+Problem: {{ p.problem }}<br>
+Type: {{ p.patient_type }}
+
+<br><br>
+
+<a class="btn" href="/patients/update/{{ p.id }}">Edit</a>
+<a class="btn" style="background:red" href="/patients/delete/{{ p.id }}">Delete</a>
+
+</div>
+{% empty %}
+<div class="card">No patients yet</div>
+{% endfor %}
+{% endblock %}
